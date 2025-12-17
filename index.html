@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Aplikasi Absensi QR Code</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    margin:0;
+}
+.container{
+    max-width:900px;
+    background:white;
+    margin:40px auto;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+h1,h2{
+    text-align:center;
+}
+.qr-box{
+    text-align:center;
+}
+input,button{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+}
+button{
+    background:#4facfe;
+    border:none;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:5px;
+}
+button:hover{
+    background:#00c6ff;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+th,td{
+    border:1px solid #ccc;
+    padding:8px;
+    text-align:center;
+}
+th{
+    background:#f2f2f2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Aplikasi Absensi QR Code</h1>
+
+<!-- QR CODE -->
+<div class="qr-box">
+    <h2>Scan QR untuk Absensi</h2>
+    <div id="qrcode"></div>
+    <p>Scan QR ini → otomatis membuka halaman absensi</p>
+</div>
+
+<hr>
+
+<!-- FORM -->
+<h2>Form Absensi</h2>
+<form id="formAbsen">
+    <label>Nama Mahasiswa</label>
+    <input type="text" id="nama" required>
+
+    <label>NIM</label>
+    <input type="text" id="nim" required>
+
+    <button type="submit">Absen Sekarang</button>
+</form>
+
+<!-- TABEL -->
+<h2>Data Absensi</h2>
+<table>
+<thead>
+<tr>
+    <th>No</th>
+    <th>Nama</th>
+    <th>NIM</th>
+    <th>Waktu</th>
+</tr>
+</thead>
+<tbody id="dataAbsen"></tbody>
+</table>
+
+</div>
+
+<!-- QR LIB -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+/* ================= QR CODE ================= */
+
+// LINK halaman ini sendiri
+let url = window.location.href;
+
+new QRCode(document.getElementById("qrcode"),{
+    text:url,
+    width:200,
+    height:200
+});
+
+/* ================= ABSENSI ================= */
+
+let no = 1;
+
+document.getElementById("formAbsen").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    let nama = document.getElementById("nama").value;
+    let nim  = document.getElementById("nim").value;
+    let waktu = new Date().toLocaleString();
+
+    let table = document.getElementById("dataAbsen");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = no++;
+    row.insertCell(1).innerText = nama;
+    row.insertCell(2).innerText = nim;
+    row.insertCell(3).innerText = waktu;
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
